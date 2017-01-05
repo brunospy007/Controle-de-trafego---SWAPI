@@ -1,0 +1,39 @@
+.corpo{
+    margin:0 auto;
+    padding:0 auto;
+    font-family: sans-serif;
+    background-color:#272b30;
+}
+
+#nav{
+    height: 50px;
+    width: 100%;
+}
+
+#container{
+    overflow: auto;
+    height:700px;
+    width: 1200px;
+    margin: 0 auto;
+}
+
+.conteudo{
+	float:right;
+	width: 900px;
+}
+
+.menu{
+	float:left;
+}
+
+.titulo-index{
+	color: #FFE300;
+    font-size: 40px;
+    margin:50px;
+}
+
+.navegacao{
+	margin:50px;
+}
+
+

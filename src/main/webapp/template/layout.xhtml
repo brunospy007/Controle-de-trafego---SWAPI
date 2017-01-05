@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<h:head>
+	<link rel="StyleSheet" type="text/css" href="template/css/css.css" media="screen"></link>
+</h:head>
+
+<h:body styleClass="corpo">
+	<div id="page">
+		<div id="nav">
+			<ui:insert name="header">
+				<ui:include src="/template/header.xhtml" />
+			</ui:insert>
+		</div>
+
+		<div id="container">
+			<ui:insert name="menu">
+				<ui:include src="/template/menu.xhtml" />
+			</ui:insert>
+			<ui:insert name="content">
+				<ui:include src="/template/content.xhtml" />
+			</ui:insert>
+		</div>
+
+	</div>
+</h:body>
+</html>
+

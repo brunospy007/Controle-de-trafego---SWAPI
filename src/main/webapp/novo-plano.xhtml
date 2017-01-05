@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	 <title>Novo plano - Controle de trafego espacial</title>
+</h:head>
+<h:body> 
+	<ui:composition template="template/layout.xhtml">
+		<ui:define name="content">
+			<p:ajaxStatus onstart="PF('statusDialog').show()" onsuccess="PF('statusDialog').hide()" />
+
+			<p:dialog widgetVar="statusDialog" modal="true" draggable="false" closable="false" resizable="false" showHeader="false">
+           		 <h2>Aguarde...</h2>
+            	<img src="/images/ajax-loader.gif" alt=""/>
+			</p:dialog>
+    		<h:form class="conteudo">
+    			<p:panel id="cadastroDePlano" header="Novo plano de voo">
+    				
+    				<p:messages id="messages" showDetail="true" autoUpdate="true" closable="true" />
+
+    				<h:panelGrid columns="2">
+    					<h:outputText value="Nome do plano:" />
+    					<h:inputText id="nomePLano" value="#{planoDeVooBean.nome}"/>
+
+    					<h:outputText value="Selecione o planeta destino:" />
+    					<h:selectOneMenu value="#{planoDeVooBean.urlPlanetaDestino}">
+    						<f:selectItems value="#{planetaBean.planetas.results}" var="planet" itemValue="#{planet.url}" itemLabel="#{planet.name}" />
+						</h:selectOneMenu>
+						
+						<h:outputText value="Selecione a nave:" />
+    					<h:selectOneMenu value="#{planoDeVooBean.urlNave}">
+    						<f:selectItems value="#{naveBean.naves.results}" var="nave" itemValue="#{nave.url}" itemLabel="#{nave.name}" />
+						</h:selectOneMenu>
+						
+				<h:outputText value="Selecione os tripulantes:" />		               
+    					<p:pickList id="PojoPickList" 
+    			            		value="#{planoDeVooBean.tripulantes}" 
+    			            		var="tripulante" 
+    			           			effect="bounce"
+                					itemValue="#{tripulante.url}"
+                					itemLabel="#{tripulante.name}" 
+                					showCheckbox="true" 
+                					responsive="true"
+                		    		showSourceFilter="true" showTargetFilter="true" 
+                		    		filterMatchMode="contains" >
+									
+									<f:facet name="sourceCaption">Tripulantes disponíveis</f:facet>
+ 									<f:facet name="targetCaption">Tripulantes adicionados</f:facet>
+      
+					 				<p:column style="width:90%;">
+           								<h:outputText value="#{tripulante.name}" />
+       				 				</p:column>
+    					</p:pickList>
+    					<p:commandButton action="#{planoDeVooBean.salvarPlanoDeVoo}" 	 icon="ui-icon-check" value="Salvar Plano de Voo" update="planosCadastrados" />
+				</h:panelGrid>
+				</p:panel>
+				
+				<p:panel id="planosCadastrados" header="Planos cadastrados">
+					<p:dataTable var="voo" value="#{planoDeVooBean.planos}" paginator="true" rows="5" rowIndexVar="index">
+						<p:column headerText="Id">
+							#{index}
+						</p:column>
+						<p:column headerText="Nome">
+							<h:outputText value="#{voo.nome}" />
+						</p:column>
+						<p:column headerText="Planeta destino">
+							<h:outputText value="#{voo.planeta.name}" />
+						</p:column>
+						<p:column headerText="Nave alocada">
+							<h:outputText value="#{voo.nave.name}" />
+						</p:column>
+						<p:column>
+                    		<h:link outcome="detalhes" value="Detalhes">
+                    			<f:param name="id" value="#{index}"/>
+                    		</h:link>
+                		</p:column>
+					</p:dataTable>
+				</p:panel>
+		
+    		</h:form>
+    		
+    		
+    	</ui:define>
+    </ui:composition>
+</h:body>
+</html>

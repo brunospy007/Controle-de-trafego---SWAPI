@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://primefaces.org/ui"
+	xmlns:h="http://java.sun.com/jsf/html">
+<body>
+	<ui:composition>
+		<h:form>
+			<p:menu class="menu">
+				<p:submenu label="Gerenciamento de Voo" icon="ui-icon-extlink">
+					<p:menuitem value="Planos de voo" outcome="index" />
+					<p:menuitem value="Novo plano de voo" outcome="novo-plano" />
+				</p:submenu>
+				<p:submenu label="Informações gerais" icon="ui-icon-extlink">
+					<p:menuitem value="Tripulantes" outcome="tripulantes" />
+					<p:menuitem value="Planetas" outcome="planetas" />
+					<p:menuitem value="Naves" outcome="naves" />
+				</p:submenu>
+			</p:menu>
+		</h:form>
+	</ui:composition>
+</body>
+</html>
+
+

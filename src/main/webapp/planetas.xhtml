@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Planetas - Controle de trafego espacial</title>
+</h:head>
+<h:body>
+	<ui:composition template="template/layout.xhtml">
+		<ui:define name="content">
+			 <p:growl id="message" showDetail="true" />
+			<p:panel id="panel" class="conteudo" header="Planetas">
+				<p:dataTable var="planet" value="#{planetaBean.planetas.results}" paginator="true" rows="5">
+					<p:column headerText="Nome">
+						<h:outputText value="#{planet.name}" />
+					</p:column>
+					<p:column headerText="Diametro">
+						<h:outputText value="#{planet.diameter}" />
+					</p:column>
+					<p:column headerText="Clima">
+						<h:outputText value="#{planet.climate}" />
+					</p:column>
+					<p:column headerText="Terreno">
+						<h:outputText value="#{planet.terrain}" />
+					</p:column>
+					<p:column headerText="População">
+						<h:outputText value="#{planet.population}" />
+					</p:column>
+				</p:dataTable>
+			</p:panel>
+
+		</ui:define>
+	</ui:composition>
+</h:body>
+</html>

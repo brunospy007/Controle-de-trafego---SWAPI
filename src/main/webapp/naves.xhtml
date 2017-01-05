@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	 <title>Naves - Controle de trafego espacial</title>
+</h:head>
+<h:body> 
+	<ui:composition template="template/layout.xhtml">
+		<ui:define name="content">
+			<p:panel id="panel" class="conteudo" header="Naves">
+				<p:dataTable var="nave" value="#{naveBean.naves.results}" paginator="true" rows="5">
+					<p:column headerText="Nome">
+						<h:outputText value="#{nave.name}" />
+					</p:column>
+					<p:column headerText="Modelo">
+						<h:outputText value="#{nave.model}" />
+					</p:column>
+					<p:column headerText="Capacidade">
+						<h:outputText value="#{nave.passengers}" />
+					</p:column>
+				</p:dataTable>
+			</p:panel>
+
+		</ui:define>
+    </ui:composition>
+</h:body>
+</html>

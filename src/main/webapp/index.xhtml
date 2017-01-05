@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	 <title>Home - Controle de trafego espacial</title>
+</h:head>
+<h:body> 
+	<ui:composition template="template/layout.xhtml">
+		<ui:define name="content">
+			
+    		<p:panel id="panel" class="conteudo" header="Planos de voo">
+    			<p:dataTable var="voo" value="#{planoDeVooBean.planos}" paginator="true" rows="5" rowIndexVar="index">
+					<p:column headerText="Id">
+						#{index}
+					</p:column>
+					<p:column headerText="Nome">
+						<h:outputText value="#{voo.nome}" />
+					</p:column>
+					<p:column headerText="Planeta destino">
+						<h:outputText value="#{voo.planeta.name}" />
+					</p:column>
+					<p:column headerText="Nave alocada">
+						<h:outputText value="#{voo.nave.name}" />
+					</p:column>
+					<p:column>
+                    	<h:link outcome="detalhes" value="Detalhes">
+                    		<f:param name="id" value="#{index}"/>
+                    	</h:link>
+                	</p:column>
+				</p:dataTable>
+    		</p:panel>
+
+		</ui:define>
+    </ui:composition>
+</h:body>
+</html>
